@@ -15,17 +15,3 @@ if vim.g.neovide then
   vim.keymap.set("v", "<S-C-c>", copy, { silent = true, desc = "Copy" })
   vim.keymap.set({ "n", "i", "v", "c", "t" }, "<S-C-v>", paste, { silent = true, desc = "Paste" })
 end
-
--- workaround for https://github.com/alexrlocke/neorex/issues/27
-if vim.g.neorex then
-  local function unborder()
-    for _, win in ipairs(vim.api.nvim_list_wins()) do
-      local config = vim.api.nvim_win_get_config(win)
-      if config.external and config.border ~= "none" then
-        vim.api.nvim_win_set_config(win, { border = "none" })
-      end
-    end
-  end
-  vim.api.nvim_create_autocmd({ "WinResized", "UIEnter" }, { callback = unborder })
-  unborder()
-end
