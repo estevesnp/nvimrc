@@ -3,6 +3,21 @@ local M = {}
 ---lsp configs
 ---@type table<string, table>
 M.configs = {
+  zls = {
+    settings = {
+      enable_argument_placeholders = false,
+    },
+  },
+
+  zigscient = {
+    cmd = { vim.fn.exepath("zigscient") },
+    filetypes = { "zig", "zir" },
+    root_markers = { "build.zig", ".git" },
+    settings = {
+      enable_argument_placeholders = false,
+    },
+  },
+
   gopls = {
     settings = {
       gopls = {
@@ -75,32 +90,17 @@ M.configs = {
   cssls = {},
 }
 
----@return string?, boolean
+---@return boolean
 local function check_use_zigscient()
-  local env = vim.env.ZIGSCIENT_LSP
-  if not env or env == "" then
-    return nil, false
-  end
-  local zigscient_path = vim.fn.exepath("zigscient")
-  return zigscient_path, zigscient_path ~= ""
+  local env = vim.env.ZIGSCIENT_LSP or ""
+  local zigscient_exe = M.configs.zigscient.cmd[1]
+  return env ~= "" and zigscient_exe ~= ""
 end
 
-local zigscient_path, use_zigscient = check_use_zigscient()
-if use_zigscient then
-  M.configs.zigscient = {
-    cmd = { zigscient_path },
-    filetypes = { "zig", "zir" },
-    root_markers = { "build.zig", ".git" },
-    settings = {
-      enable_argument_placeholders = false,
-    },
-  }
+if check_use_zigscient() then
+  M.configs.zls = nil
 else
-  M.configs.zls = {
-    settings = {
-      enable_argument_placeholders = false,
-    },
-  }
+  M.configs.zigscient = nil
 end
 
 local ok, local_configs = pcall(require, "config.local.lsp")
