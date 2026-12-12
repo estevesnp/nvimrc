@@ -18,7 +18,7 @@ in order to install all lsp servers, formatters and linters defined in the
 `:MasonPathInstall`
 
 if lsp servers need to be configured and enabled without being source controlled,
-create a [lsp/local.lua](lua/config/local/lsp.lua) that returns the configs:
+create a `lua/config/local/lsp.lua` file that returns the configs:
 
 ```lua
 return {
@@ -26,6 +26,15 @@ return {
     cmd = { "clangd", "--offset-encoding=utf-16", "--function-arg-placeholders=0" },
   },
   gh_actions_ls = {},
+}
+```
+
+formatters can also be locally defined in `lua/config/local/conform.lua`:
+
+```lua
+return {
+  go = { "goimports", "gofumpt" },
+  ocaml = { "ocamlformat" },
 }
 ```
 
