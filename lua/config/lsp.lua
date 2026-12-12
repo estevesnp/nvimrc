@@ -103,7 +103,7 @@ else
   }
 end
 
-local ok, local_configs = pcall(require, "config.lsp.local")
+local ok, local_configs = pcall(require, "config.local.lsp")
 if ok and local_configs then
   M.configs = vim.tbl_extend("force", M.configs, local_configs)
 end

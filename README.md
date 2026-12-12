@@ -18,7 +18,7 @@ in order to install all lsp servers, formatters and linters defined in the
 `:MasonPathInstall`
 
 if lsp servers need to be configured and enabled without being source controlled,
-create a [lsp/local.lua](lua/config/lsp/local.lua) that returns the configs:
+create a [lsp/local.lua](lua/config/local/lsp.lua) that returns the configs:
 
 ```lua
 return {
