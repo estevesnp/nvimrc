@@ -14,6 +14,33 @@ vim.o.expandtab = true
 vim.o.smarttab = true
 vim.o.smartindent = true
 
+local two_space_tab_filetypes = {
+  "css",
+  "html",
+  "javascript",
+  "javascriptreact",
+  "json",
+  "jsonc",
+  "lua",
+  "markdown",
+  "nix",
+  "ocaml",
+  "typescript",
+  "typescriptreact",
+  "zsh",
+}
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("two-space-indent", { clear = true }),
+  pattern = two_space_tab_filetypes,
+  callback = function(event)
+    local opts = vim.bo[event.buf]
+    opts.tabstop = 2
+    opts.softtabstop = 2
+    opts.shiftwidth = 2
+  end,
+})
+
 -- search opts
 vim.o.ignorecase = true
 vim.o.smartcase = true
