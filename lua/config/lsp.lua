@@ -1,5 +1,8 @@
 local M = {}
 
+local use_zigscient = (vim.env.ZIGSCIENT_LSP or "") ~= ""
+local zigscient_exe = use_zigscient and vim.fn.exepath("zigscient") or ""
+
 ---lsp configs
 ---@type table<string, table>
 M.configs = {
@@ -10,7 +13,7 @@ M.configs = {
   },
 
   zigscient = {
-    cmd = { vim.fn.exepath("zigscient") },
+    cmd = { zigscient_exe },
     filetypes = { "zig", "zir" },
     root_markers = { "build.zig", ".git" },
     settings = {
@@ -90,14 +93,7 @@ M.configs = {
   cssls = {},
 }
 
----@return boolean
-local function check_use_zigscient()
-  local env = vim.env.ZIGSCIENT_LSP or ""
-  local zigscient_exe = M.configs.zigscient.cmd[1]
-  return env ~= "" and zigscient_exe ~= ""
-end
-
-if check_use_zigscient() then
+if use_zigscient and zigscient_exe ~= "" then
   M.configs.zls = nil
 else
   M.configs.zigscient = nil
