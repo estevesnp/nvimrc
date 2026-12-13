@@ -79,8 +79,6 @@ M.configs = {
   -- python
   pyright = {},
   ruff = {},
-  -- ocaml
-  ocamllsp = {},
   -- shell
   fish_lsp = {},
   -- data

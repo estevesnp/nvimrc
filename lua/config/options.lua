@@ -24,7 +24,6 @@ local two_space_tab_filetypes = {
   "lua",
   "markdown",
   "nix",
-  "ocaml",
   "typescript",
   "typescriptreact",
   "zsh",

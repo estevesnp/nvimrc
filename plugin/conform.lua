@@ -5,7 +5,6 @@ local Conform = require("conform")
 local formatters_by_ft = {
   lua = { "stylua" },
   go = { "goimports", "gofumpt" },
-  ocaml = { "ocamlformat" },
   markdown = { "prettierd" },
   javascript = { "prettierd" },
   typescript = { "prettierd" },
