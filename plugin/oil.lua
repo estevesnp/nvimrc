@@ -1,6 +1,6 @@
 vim.pack.add({
   "https://github.com/stevearc/oil.nvim",
-  "https://github.com/refractalize/oil-git-status.nvim",
+  "https://github.com/malewicz1337/oil-git.nvim",
 })
 
 local detail = false
@@ -14,9 +14,6 @@ Oil.setup({
     is_always_hidden = function(name, _)
       return name == ".."
     end,
-  },
-  win_options = {
-    signcolumn = "yes:2",
   },
   keymaps = {
     ["<C-c>"] = false,
@@ -43,5 +40,3 @@ Oil.setup({
 
 local map = require("config.utils").namespaced_keymap("oil")
 map("n", "-", Oil.open, "open file explorer")
-
-require("oil-git-status").setup({})
