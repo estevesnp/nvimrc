@@ -12,6 +12,7 @@ local formatters_by_ft = {
   typescriptreact = { "prettierd" },
   html = { "prettierd" },
   css = { "prettierd" },
+  java = { "spotless" },
 }
 
 local ok, local_formatters = pcall(require, "config.local.conform")
@@ -22,6 +23,16 @@ end
 Conform.setup({
   notify_on_error = false,
   formatters_by_ft = formatters_by_ft,
+  formatters = {
+    spotless = {
+      command = "mvn",
+      args = { "-q", "spotless:apply" },
+      cwd = function(_, ctx)
+        return vim.fs.root(ctx.dirname, "pom.xml")
+      end,
+      stdin = false,
+    },
+  },
 })
 
 local map = require("config.utils").namespaced_keymap("conform")

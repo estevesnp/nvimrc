@@ -81,7 +81,9 @@ TreesitterContext.setup({
   mode = "cursor",
   separator = nil,
   zindex = 20,
-  on_attach = nil,
+  on_attach = function(buf)
+    return vim.bo[buf].filetype ~= "java"
+  end,
 })
 
 local map = Utils.namespaced_keymap("treesitter-context")
