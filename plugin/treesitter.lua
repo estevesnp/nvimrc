@@ -81,9 +81,12 @@ TreesitterContext.setup({
   mode = "cursor",
   separator = nil,
   zindex = 20,
-  on_attach = function(buf)
-    return vim.bo[buf].filetype ~= "java"
-  end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("treesitter-context_java-disable", { clear = true }),
+  pattern = "java",
+  callback = TreesitterContext.disable,
 })
 
 local map = Utils.namespaced_keymap("treesitter-context")
