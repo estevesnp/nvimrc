@@ -21,6 +21,12 @@ M.configs = {
     },
   },
 
+  blood = {
+    cmd = { "blood", "lsp" },
+    filetypes = { "blood" },
+    root_markers = { "package.blood", ".git" },
+  },
+
   gopls = {
     settings = {
       gopls = {

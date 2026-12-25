@@ -29,7 +29,7 @@ function M.sysname()
     return cache.sysname
   end
 
-  local uname = vim.uv.os_uname()
+  local uname = vim.uv.os_uname() or {}
 
   if uname.sysname == "Linux" then
     cache.sysname = "linux"
@@ -77,6 +77,10 @@ local stdlib_fetch_table = {
     end
 
     return zig_env:match([[std_dir[^:=]*[^"]*"([^"]+)"]])
+  end,
+  blood = function()
+    local path = vim.env.BLOOD_STD_LIB or ""
+    return vim.fn.isdirectory(path) == 1 and path or nil
   end,
   go = function()
     local goroot = run({ "go", "env", "GOROOT" })

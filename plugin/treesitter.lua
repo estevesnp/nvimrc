@@ -12,7 +12,6 @@ vim.pack.add({
 })
 
 local Treesitter = require("nvim-treesitter")
-local Parsers = require("nvim-treesitter.parsers")
 
 Treesitter.install({
   -- vim
@@ -51,8 +50,9 @@ vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)
     local buf = args.buf
     local lang = vim.treesitter.language.get_lang(args.match)
+    local parsers = require("nvim-treesitter.parsers")
 
-    if not lang or not Parsers[lang] then
+    if not lang or not parsers[lang] then
       return
     end
 
