@@ -14,6 +14,11 @@ vim.pack.add({
   "https://github.com/estevesnp/cs",
 })
 
+local eza_preview = "eza {} -a1 --color=always --icons"
+require("cs").setup({
+  preview = vim.fn.exepath("eza") ~= "" and eza_preview or nil,
+})
+
 local map = Utils.namespaced_keymap("cs")
 map("n", "<leader>cs", function()
   require("cs").search_projects()
